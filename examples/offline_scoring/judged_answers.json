@@ -1,0 +1,17 @@
+[
+  {
+    "question_id": "salad_example",
+    "answer": [
+      {
+        "reply_timespan": [
+          0,
+          10
+        ],
+        "judge_scores": {
+          "0": 2,
+          "1": 2
+        }
+      }
+    ]
+  }
+]

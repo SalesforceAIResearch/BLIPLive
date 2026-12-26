@@ -6,10 +6,11 @@
 
 <p align="center">
   <a href="https://bliplive.salesforceresearch.ai/"><img alt="Project Page" src="https://img.shields.io/badge/Project_Page-0969DA?style=for-the-badge"></a>
+  <a href="https://bliplive.salesforceresearch.ai/leaderboard/"><img alt="Leaderboard" src="https://img.shields.io/badge/Leaderboard-087E83?style=for-the-badge"></a>
   <a href="https://arxiv.org/abs/2611.21553v1"><img alt="Paper" src="https://img.shields.io/badge/Paper-A42C25?style=for-the-badge"></a>
-  <a href="https://huggingface.co/datasets/Salesforce/BLIP-Live"><img alt="Dataset" src="https://img.shields.io/badge/Dataset-57606A?style=for-the-badge"></a>
-  <a href="https://huggingface.co/Salesforce/BLIP-Live"><img alt="Qwen Checkpoint" src="https://img.shields.io/badge/Qwen_Checkpoint-57606A?style=for-the-badge"></a>
-  <a href="https://huggingface.co/Salesforce/BLIP-Live-Gemma"><img alt="Gemma Checkpoint" src="https://img.shields.io/badge/Gemma_Checkpoint-57606A?style=for-the-badge"></a>
+  <a href="https://huggingface.co/datasets/Salesforce/BLIP-Live"><img alt="Dataset" src="https://img.shields.io/badge/Dataset-946200?style=for-the-badge"></a>
+  <a href="https://huggingface.co/Salesforce/BLIP-Live"><img alt="Qwen Checkpoint" src="https://img.shields.io/badge/Qwen_Checkpoint-6941C6?style=for-the-badge"></a>
+  <a href="https://huggingface.co/Salesforce/BLIP-Live-Gemma"><img alt="Gemma Checkpoint" src="https://img.shields.io/badge/Gemma_Checkpoint-217347?style=for-the-badge"></a>
 </p>
 
 <p align="center">
@@ -24,16 +25,49 @@
 </p>
 
 <p align="center">
-  <a href="#installation">Installation</a> ·
+  <a href="#see-it-in-action">Demo</a> ·
+  <a href="#paper-results">Results</a> ·
+  <a href="#quick-start-pauc-f">Quick Start (PAUC-F)</a> ·
   <a href="#web-evaluation">WEB Evaluation</a> ·
-  <a href="#standalone-metrics">Standalone Metrics</a> ·
-  <a href="#repository-layout">Repository Layout</a> ·
   <strong><a href="#citation">Citation</a></strong>
 </p>
 
-BLIP-Live studies when a streaming video agent should speak and when it should stay silent. **BLIP-Live-780K** provides human annotations for what to say and when to say it. **PAUC-F** measures whether responses arrive on time and how often the agent fires usefully.
+BLIP-Live learns when to respond to live video and when to stay quiet. This repo provides the PAUC-F scorer and a streaming evaluation harness for ProactiveVideoQA.
 
-This repository provides the standalone scorer and a streaming evaluation harness, with Qwen and Gemma examples for the WEB split of ProactiveVideoQA.
+## See it in action
+
+In this illustrative example, BLIP-Live alerts you when a new ingredient goes into the bowl and stays quiet between additions. The timeline shows how missed, repeated, and off-window responses differ.
+
+[![Illustrative salad preparation timeline showing five timely alerts and common response errors](assets/salad-ingredients.png)](https://bliplive.salesforceresearch.ai/blip-live/#demo)
+
+[Watch the 81-second demo](https://bliplive.salesforceresearch.ai/blip-live/#demo) · [See more examples](https://bliplive.salesforceresearch.ai/blip-live/#examples) · [Read the Salesforce blog](https://www.salesforce.com/blog/blip-live/)
+
+## Paper results
+
+PAUC-F on ProactiveVideoQA at **ω = 0.5** with GPT-4.1 judging. Higher is better.
+
+| Model | WEB | EGO | TV | VAD | Mean |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| MMDuet2 | 56.51 | 32.28 | 32.29 | 14.97 | 34.01 |
+| VideoChat3 | 34.70 | 29.71 | 39.53 | 23.26 | 31.80 |
+| Qwen3.5-A3B + BLIP-Live harness | 54.24 | 39.29 | 34.47 | 43.75 | 42.94 |
+| [BLIP-Live-Qwen](https://huggingface.co/Salesforce/BLIP-Live) | 57.48 | 46.05 | 43.11 | 49.67 | **49.08** |
+| [BLIP-Live-Gemma](https://huggingface.co/Salesforce/BLIP-Live-Gemma) | 56.46 | 43.80 | 33.27 | 31.98 | **41.38** |
+
+Scores are from [Table 6 of the paper](https://arxiv.org/html/2611.21553v1#S6). MMDuet2 and VideoChat3 use their default streaming harnesses. The linked model cards cover the released weights and usage terms. The WEB examples below run zero-shot baselines with the base models.
+
+[Explore the leaderboard](https://bliplive.salesforceresearch.ai/leaderboard/#rankings) · [Submit your results](https://bliplive.salesforceresearch.ai/leaderboard/#submit)
+
+## Quick start (PAUC-F)
+
+Try PAUC-F on a synthetic example. From the repository root, run this with Python 3.12. Everything needed to score the example is included, and it runs on a CPU without an API key.
+
+```bash
+python3 src/metrics.py --predictions examples/offline_scoring/predictions.jsonl \
+  --scores examples/offline_scoring/judged_answers.json --omega 0.5
+```
+
+Expected scores are **PAUC 100.0** and **PAUC-F 50.0**. The scorer credits the first alert. A repeat and an out-of-window alert lower firing precision to one in three.
 
 <a name="installation"></a>
 
@@ -54,7 +88,7 @@ uv sync --extra harness
 
 <a name="web-evaluation"></a>
 
-## 🎬 WEB Evaluation
+## 🎬 Zero-shot WEB Evaluation
 
 Download the [ProactiveVideoQA dataset](https://huggingface.co/datasets/wangyueqian/ProactiveVideoQA) and use its released 2 FPS WEB videos. Authenticate to Hugging Face with `hf auth login` or `HF_TOKEN` after obtaining access to the models in the example configs. Weights download on first use.
 
