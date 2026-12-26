@@ -1,4 +1,4 @@
-# BLIP-Live
+# BLIP-Live (ICLR 27)
 
 [Project Page](https://bliplive.salesforceresearch.ai/) | [Arxiv](https://arxiv.org/abs/2611.21553v1) | [Dataset](https://huggingface.co/datasets/Salesforce/BLIP-Live) | [Model (Qwen)](https://huggingface.co/Salesforce/BLIP-Live) | [Model (Gemma)](https://huggingface.co/Salesforce/BLIP-Live-Gemma)
 
