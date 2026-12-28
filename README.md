@@ -26,7 +26,7 @@
 
 <p align="center">
   <a href="#see-it-in-action">Demo</a> ·
-  <a href="#paper-results">Results</a> ·
+  <a href="#model-checkpoints">Model Checkpoints</a> ·
   <a href="#quick-start-pauc-f">Quick Start (PAUC-F)</a> ·
   <a href="#web-evaluation">WEB Evaluation</a> ·
   <strong><a href="#citation">Citation</a></strong>
@@ -42,7 +42,7 @@ In this illustrative example, BLIP-Live alerts you when a new ingredient goes in
 
 [Watch the 81-second demo](https://bliplive.salesforceresearch.ai/blip-live/#demo) · [See more examples](https://bliplive.salesforceresearch.ai/blip-live/#examples) · [Read the Salesforce blog](https://www.salesforce.com/blog/blip-live/)
 
-## Paper results
+## Model Checkpoints
 
 PAUC-F on ProactiveVideoQA at **ω = 0.5** with GPT-4.1 judging. Higher is better.
 
@@ -54,9 +54,16 @@ PAUC-F on ProactiveVideoQA at **ω = 0.5** with GPT-4.1 judging. Higher is bette
 | [BLIP-Live-Qwen](https://huggingface.co/Salesforce/BLIP-Live) | 57.48 | 46.05 | 43.11 | 49.67 | **49.08** |
 | [BLIP-Live-Gemma](https://huggingface.co/Salesforce/BLIP-Live-Gemma) | 56.46 | 43.80 | 33.27 | 31.98 | **41.38** |
 
-Scores are from [Table 6 of the paper](https://arxiv.org/html/2611.21553v1#S6). MMDuet2 and VideoChat3 use their default streaming harnesses. The linked model cards cover the released weights and usage terms. The WEB examples below run zero-shot baselines with the base models.
-
 [Explore the leaderboard](https://bliplive.salesforceresearch.ai/leaderboard/#rankings) · [Submit your results](https://bliplive.salesforceresearch.ai/leaderboard/#submit)
+
+## Community Quantizations
+
+[mradermacher](https://huggingface.co/mradermacher) publishes two GGUF conversions of [BLIP-Live-Qwen](https://huggingface.co/Salesforce/BLIP-Live).
+
+- [BLIP-Live-GGUF](https://huggingface.co/mradermacher/BLIP-Live-GGUF) provides static quantizations and vision projector files.
+- [BLIP-Live-i1-GGUF](https://huggingface.co/mradermacher/BLIP-Live-i1-GGUF) provides importance-matrix quantizations. The vision projector files are in the static GGUF repository above.
+
+For the streaming setup used in the paper, see the [official model card](https://huggingface.co/Salesforce/BLIP-Live#streaming-protocol).
 
 ## Quick start (PAUC-F)
 
